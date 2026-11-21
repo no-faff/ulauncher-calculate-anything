@@ -1,0 +1,63 @@
+I've got thoughts on the time feature, but first a bug: the time lookup already gives wrong answers, and the feature would sit on top of it.
+
+## Something that's already broken
+
+You can only type times as `+`/`-` sums (`time + 2 hours`). Anything else gets flipped backwards around the current time, and it shows a wrong time rather than nothing. I ran these at 17:13 your time:
+
+- `time 2 hours` showed **15:13** (two hours ago)
+- `time noon` showed **22:27**
+- `time 11pm` showed **11:27**
+- `time tomorrow` showed **01:27 today**
+- `time 12:30` showed nothing at all, because a time with no letters in it isn't recognised
+
+This is tchar's original code from 2021, not something we introduced. The cause is in `/home/fred/projects/ulauncher-albert-calculate-anything/calculate_anything/query/handlers/time.py:291`: a time with no sign in front is treated as minus. It needs fixing first.
+
+## Two more gaps your example would hit
+
+- **You can't look up a country.** `time at australia` and `time at england` find nothing. `time at india` gives Indianapolis, and `time at uk` gives Ukhta in Russia. The search only matches city names.
+- **The date changes the answer.** A 12:30 UK kick-off this Saturday (10 Oct) is 22:30 in Sydney. The same kick-off on Saturday 31 Oct is **23:30**, because UK clocks go back on 25 Oct. So the lookup has to use the match day, not today.
+
+## What I'd suggest
+
+Make it read like a currency conversion. `calc 10 usd to eur` already works, so:
+
+**`time 12:30 uk to australia`**
+
+The place right after the time is where that time applies. The place after `to` is where you want the answer. `in` works as well as `to`. That one line shows every Australian time zone:
+
+- Perth: Sat 19:30
+- Darwin: Sat 21:00
+- Brisbane: Sat 21:30
+- Adelaide: Sat 22:00
+- Sydney/Melbourne: Sat 22:30
+- your own time as the last row: Sat 18:30
+
+Also worth having:
+- **`time sat 12:30 london to sydney`**: give the day and the clock changes come out right.
+- **`time 12:30 london`** with nowhere after it: shows that moment against your default cities, like your first screenshot. Australian cities are already in that list, so this might be the form you'd use most.
+- **Either order:** `london 12:30` works the same as `12:30 london`.
+- **`at` keeps its meaning:** `time at london` still means the time there now.
+
+How countries would work:
+- Names, codes and common nicknames: UK, England, Scotland, US, USA, America.
+- If the destination country has several time zones, show all of them, like Australia above.
+- If the starting country has several, use the capital and say so on screen ("assuming Washington DC time"). Otherwise `12:30 usa` has no single answer.
+
+This touches the time parsing, the city search and the database query, so I'll write it up as a spec for you to approve before any code. Does `time 12:30 uk to australia` read right to you, or do you want different wording?
+
+## The GitHub security page
+
+You don't need to do anything urgently. None of the 9 alerts is a security hole:
+
+- **7 say "variable may be used before it is set".** Some can't actually happen in practice. Even so, I'd tidy them in the code rather than mute them.
+- **1 is a mock class that doesn't call its parent's setup.**
+- **1 is the deliberate "skip this if the library isn't installed" pattern.**
+
+The yellow warning is there because GitHub switched the CodeQL scan off: nothing was pushed for 60 days. The last scan was 14 Aug.
+
+What I'd do:
+- **Turn on:** Dependabot alerts (the extension depends on pip packages), secret scanning and private vulnerability reporting. All three are free and need no upkeep.
+- **Skip:** "Code quality findings" (it repeats what CodeQL already does) and the security policy file (private reporting already gives people a way to report).
+- **I'll do the rest:** fix the 9 alerts in the code and turn the scan back on.
+
+I can switch on those settings myself with `gh` if you'd like, since they change your public repo's settings. Otherwise they're the "Enable" buttons in your screenshot.
