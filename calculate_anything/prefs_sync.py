@@ -1,14 +1,13 @@
 '''Keeps the running services in sync with the saved preferences file.
 
-Ulauncher 6 in API v2 compat mode does not reliably fire
-PreferencesUpdateEvent, so a Save would otherwise need a restart to take
-effect. This reads the preferences file and re-applies any value that differs
-from the last applied one.
+Ulauncher 6 fires preference update events on separate threads, and a save can
+change several preferences at once. Reading the preferences file and applying
+all differences as one batch avoids races and also covers a missed event.
 
 The baseline of already-applied values is captured at startup (once the
-PreferencesEvent has configured the services), so a change saved before the
-first query is still picked up. Capturing it lazily on the first query instead
-would record the already-changed value and silently skip applying it.
+startup preferences have configured the services), so a change saved before
+the first query is still picked up. Capturing it lazily on the first query
+instead would record the already-changed value and silently skip applying it.
 
 This lives in ``calculate_anything`` rather than ``main.py`` so it carries no
 Ulauncher dependency and can be tested directly.

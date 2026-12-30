@@ -4,154 +4,189 @@
   "description": "Requires Ulauncher 6. Calculate anything: currency/unit conversion, percentages, time, trig and complex calculations. Fork with deadlock fix and extra features.",
   "developer_name": "No Faff (fork of Tilemachos Charalampous)",
   "icon": "calculate_anything/images/icon.svg",
-  "options": {
-    "query_debounce": 0.05
-  },
-  "preferences": [
-    {
-      "id": "calc_kw",
-      "type": "keyword",
+  "input_debounce": 0.05,
+  "triggers": {
+    "calc_kw": {
       "name": "Calculate Anything",
       "description": "Calculate expressions, percentages",
-      "default_value": "="
+      "default_keyword": "="
     },
-    {
-      "id": "time_kw",
-      "type": "keyword",
+    "time_kw": {
       "name": "Calculate Anything: Time",
       "description": "Convert time to other timezones",
-      "default_value": "time"
+      "default_keyword": "time"
     },
-    {
-      "id": "dec_kw",
-      "type": "keyword",
+    "dec_kw": {
       "name": "Calculate Anything: Dec",
       "description": "Calculate and convert dec",
-      "default_value": "dec"
+      "default_keyword": "dec"
     },
-    {
-      "id": "hex_kw",
-      "type": "keyword",
+    "hex_kw": {
       "name": "Calculate Anything: Hex",
       "description": "Calculate and convert hex",
-      "default_value": "hex"
+      "default_keyword": "hex"
     },
-    {
-      "id": "oct_kw",
-      "type": "keyword",
+    "oct_kw": {
       "name": "Calculate Anything: Oct",
       "description": "Calculate and convert oct",
-      "default_value": "oct"
+      "default_keyword": "oct"
     },
-    {
-      "id": "bin_kw",
-      "type": "keyword",
+    "bin_kw": {
       "name": "Calculate Anything: Bin",
       "description": "Calculate and convert bin",
-      "default_value": "bin"
-    },
-    {
-      "id": "trig_mode",
+      "default_keyword": "bin"
+    }
+  },
+  "preferences": {
+    "trig_mode": {
       "type": "select",
       "name": "Trigonometry Mode",
       "description": "The unit used for trigonometric calculations",
       "default_value": "rad",
       "options": [
-        {"value": "deg", "text": "Degree"},
-        {"value": "rad", "text": "Radian"},
-        {"value": "grad", "text": "Gradian"}
+        {
+          "value": "deg",
+          "text": "Degree"
+        },
+        {
+          "value": "rad",
+          "text": "Radian"
+        },
+        {
+          "value": "grad",
+          "text": "Gradian"
+        }
       ]
     },
-    {
-      "id": "currency_provider",
+    "currency_provider": {
       "type": "select",
       "name": "Currency Provider",
       "description": "Your currency provider that requires an API Key",
       "default_value": "fixerio",
       "options": [
-        {"value": "internal", "text": "Internal"},
-        {"value": "fixerio", "text": "fixer.io + Internal"}
+        {
+          "value": "internal",
+          "text": "Internal"
+        },
+        {
+          "value": "fixerio",
+          "text": "fixer.io + Internal"
+        }
       ]
     },
-    {
-      "id": "currency_provider_protocol",
+    "currency_provider_protocol": {
       "type": "select",
       "name": "Currency provider protocol",
       "description": "Your currency provider protocol",
       "default_value": "http",
       "options": [
-        {"value": "http", "text": "http"},
-        {"value": "https", "text": "https"}
+        {
+          "value": "http",
+          "text": "http"
+        },
+        {
+          "value": "https",
+          "text": "https"
+        }
       ]
     },
-    {
-      "id": "api_key",
+    "api_key": {
       "type": "input",
       "name": "Currency Provider API Key",
       "description": "Your currency provider API key",
       "default_value": ""
     },
-    {
-      "id": "cache",
+    "cache": {
       "type": "select",
       "name": "Currency Cache",
       "description": "Cache currency exchange rates for a specified duration. None fetches fresh rates on demand without storing a cache.",
       "default_value": "86400",
       "options": [
-        {"value": "0", "text": "None"},
-        {"value": "86400", "text": "1 day"},
-        {"value": "604800", "text": "1 Week"},
-        {"value": "1209600", "text": "2 Weeks"},
-        {"value": "2629746", "text": "1 Month"},
-        {"value": "31556952", "text": "1 Year"}
+        {
+          "value": "0",
+          "text": "None"
+        },
+        {
+          "value": "86400",
+          "text": "1 day"
+        },
+        {
+          "value": "604800",
+          "text": "1 Week"
+        },
+        {
+          "value": "1209600",
+          "text": "2 Weeks"
+        },
+        {
+          "value": "2629746",
+          "text": "1 Month"
+        },
+        {
+          "value": "31556952",
+          "text": "1 Year"
+        }
       ]
     },
-    {
-      "id": "default_currencies",
+    "default_currencies": {
       "type": "input",
       "name": "Default Currencies",
       "description": "A comma separated list of currencies to display when no target currency is specified",
       "default_value": "USD,EUR,GBP,CAD"
     },
-    {
-      "id": "default_cities",
+    "default_cities": {
       "type": "input",
       "name": "Default Cities",
       "description": "A comma separated list of cities to display local time",
       "default_value": "New York City US, London GB, Madrid ES, Vancouver CA, Athens GR"
     },
-    {
-      "id": "units_conversion_mode",
+    "units_conversion_mode": {
       "type": "select",
       "name": "Units Conversion mode",
       "description": "Normal, or crazy mode which converts every compatible unit it can find",
       "default_value": "normal",
       "options": [
-        {"value": "normal", "text": "Normal"},
-        {"value": "crazy", "text": "CRAZY!!!"}
+        {
+          "value": "normal",
+          "text": "Normal"
+        },
+        {
+          "value": "crazy",
+          "text": "CRAZY!!!"
+        }
       ]
     },
-    {
-      "id": "unit_system",
+    "unit_system": {
       "type": "select",
       "name": "Imperial/US units",
       "description": "Which system bare units like pint and gallon use. Explicit us_pint, uk_pint and imp_pint always work whichever you pick.",
       "default_value": "us",
       "options": [
-        {"value": "us", "text": "US"},
-        {"value": "imperial", "text": "Imperial"}
+        {
+          "value": "us",
+          "text": "US"
+        },
+        {
+          "value": "imperial",
+          "text": "Imperial"
+        }
       ]
     },
-    {
-      "id": "show_empty_placeholder",
+    "show_empty_placeholder": {
       "type": "select",
       "name": "Empty Placeholder",
       "description": "Show empty placeholder when there is no result",
       "default_value": "n",
       "options": [
-        {"value": "y", "text": "Yes"},
-        {"value": "n", "text": "No"}
+        {
+          "value": "y",
+          "text": "Yes"
+        },
+        {
+          "value": "n",
+          "text": "No"
+        }
       ]
     }
-  ]
+  }
 }

@@ -16,6 +16,9 @@ repository, so dates are when a change landed on the `main` branch.
 - Updated the issue templates: added the Ulauncher version and install method,
   corrected the log locations for Ulauncher 6 and the extension runtime, and
   removed the original author from the assignees.
+- Ported `main.py` to the Ulauncher 6 API. Keywords are now declared as
+  triggers in the manifest, results use actions, preferences use the update
+  handler and the extension no longer triggers deprecation warnings.
 
 ## 2026-06-01
 
