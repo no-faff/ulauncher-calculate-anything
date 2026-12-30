@@ -42,12 +42,14 @@ Calculator for Anything
 
 ## Install
 
+Requires **Ulauncher 6** (currently beta 35). Ulauncher 5 does not install extension dependencies and is not supported; on Ulauncher 5 use [tchar's original extension](https://github.com/tchar/ulauncher-albert-calculate-anything) instead.
+
 Open Ulauncher, go to Extensions > Add extension and paste:
 ```
 https://github.com/no-faff/ulauncher-calculate-anything
 ```
 
-The dependencies will automatically be installed by Ulauncher into a virtual environment.
+The dependencies will automatically be installed by Ulauncher 6 into a `.dependencies` folder in the extension.
 
 ## How to Setup
 

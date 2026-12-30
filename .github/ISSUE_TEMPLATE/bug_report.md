@@ -3,8 +3,6 @@ name: Bug report
 about: Create a report to help us improve
 title: "[bug]"
 labels: bug
-assignees: tchar
-
 ---
 
 ## Describe the bug
@@ -19,19 +17,19 @@ Steps to reproduce the behavior:
 What did you expect to happen.
 
 ## Logs
-If possible please provide the logs from the [log](../docs/API.md#log-directories) directory
-Supose your username is `username`:
-- Linux: `/home/username/.cache/com.github.tchar.calculate-anything/log`
-- Windows: `'C:\Users\username\AppData\Local\tchar\com.github.tchar.calculate-anything\Logs`
-- macOS: `/Users/username/Library/Logs/com.github.tchar.calculate-anything`
-You can get then in a zip file and post it with the issue.
+This extension requires Ulauncher 6. Please include the relevant lines from Ulauncher's log:
+- Linux: `/home/username/.local/state/ulauncher/last.log`
+The extension's own runtime log, if present, is at:
+- Linux: `/home/username/.cache/com.github.tchar.calculate-anything/log/runtime.log`
+You can post the lines directly or attach the files.
 
 ## Screenshots
 If applicable, add screenshots to help explain your problem.
 
 ## Desktop (please complete the following information)
- - OS: [e.g. Ubuntu Linux 20.04 ]
-    - Linux: If you don't know the version, these commands may help: `cat /etc/os-release` `lsb_release -a` `hostnamectl`
+ - Ulauncher version: [output of `ulauncher --version`]
+ - OS: [e.g. Ubuntu Linux 24.04]
+ - How Ulauncher was installed: [e.g. .deb, PPA, built from source]
 
 ## Additional context
 Add any other context about the problem here.

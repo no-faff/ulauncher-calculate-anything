@@ -5,6 +5,18 @@ the work done on top of the original to fix it for Ulauncher 6 and harden it.
 There are no formal releases; Ulauncher installs the extension straight from the
 repository, so dates are when a change landed on the `main` branch.
 
+## 2026-12-30
+
+- Made the Ulauncher 6 requirement explicit. The README Install section now
+  says Ulauncher 5 is not supported and points those users to tchar's original
+  extension.
+- Raised `required_api_version` to `^3.0.0`, so Ulauncher 5 refuses the
+  extension with a clear version error instead of installing it without the
+  dependencies it does not know how to install.
+- Updated the issue templates: added the Ulauncher version and install method,
+  corrected the log locations for Ulauncher 6 and the extension runtime, and
+  removed the original author from the assignees.
+
 ## 2026-06-01
 
 An audit pass over the whole module: the calculator and base-n evaluation, the
