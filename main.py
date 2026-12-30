@@ -188,9 +188,7 @@ class CalculateAnythingExtension(Extension):
             self.clipboard_store(result.clipboard)
         return effects.close_window()
 
-    def on_preferences_update(
-        self, _pref_id, _value, _previous_value
-    ):
+    def on_preferences_update(self, _pref_id, _value, _previous_value):
         # The file is saved before the event, so this applies a multi-field
         # save as one batch instead of racing per-field update threads.
         _refresh_preferences(self)
